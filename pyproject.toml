@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meltdown"
+version = "1.0.0"
+description = "A terminal timer app with live countdowns and a command prompt"
+requires-python = ">=3.10"
+dependencies = ["textual>=0.60"]
+
+[project.scripts]
+meltdown = "meltdown.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+meltdown = ["assets/*.wav"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
